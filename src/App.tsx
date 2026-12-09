@@ -6,6 +6,7 @@ import "./styles/theme.css";
 import "./styles/global.css";
 import Menu from "./components/Menu";
 import CountDown from "./components/CountDown";
+import { DefaultInput } from "./components/DefaultInput";
 
 function App() {
   return (
@@ -25,8 +26,9 @@ function App() {
       <Container>
         <form action="" className="form">
           <div className="formRow">
-            <label htmlFor="input">task</label>
-            <input type="text" id="input" />
+            <DefaultInput type="text" id="input">
+
+            </DefaultInput>
           </div>
 
           <div className="formRow">
