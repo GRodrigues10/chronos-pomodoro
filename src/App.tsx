@@ -26,8 +26,8 @@ function App() {
       <Container>
         <form action="" className="form">
           <div className="formRow">
-            <DefaultInput type="text" id="input">
-
+            <DefaultInput type="text" id="input" labelText="Qualque coisa" disabled defaultValue='Valor preenchido'>
+                
             </DefaultInput>
           </div>
 
