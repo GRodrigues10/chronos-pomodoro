@@ -1,5 +1,4 @@
 import Container from "./components/Container";
-import Heading from "./components/Heading";
 import Logo from "./components/Logo";
 
 import "./styles/theme.css";
@@ -7,6 +6,10 @@ import "./styles/global.css";
 import Menu from "./components/Menu";
 import CountDown from "./components/CountDown";
 import { DefaultInput } from "./components/DefaultInput";
+import Cycles from "./components/Cycles";
+import { DefaultButton } from "./components/DefaultButton";
+import { PlayCircleIcon, StopCircleIcon } from "lucide-react";
+import Footer from "./components/Footer";
 
 function App() {
   return (
@@ -26,7 +29,7 @@ function App() {
       <Container>
         <form action="" className="form">
           <div className="formRow">
-            <DefaultInput type="text" id="input" labelText="Qualque coisa" disabled defaultValue='Valor preenchido'>
+            <DefaultInput type="text" id="input" labelText="Qualque coisa">
                 
             </DefaultInput>
           </div>
@@ -36,14 +39,16 @@ function App() {
           </div>
 
           <div className="formRow">
-            <p>Ciclos</p>
-            <p>0 0 0 0 0</p>
+         <Cycles/>
           </div>
 
           <div className="formRow">
-            <button>Enviar</button>
+            <DefaultButton icon={<PlayCircleIcon/>} color="green"/>              
           </div>
         </form>
+      </Container>
+         <Container>
+        <Footer/>
       </Container>
     </>
   );
