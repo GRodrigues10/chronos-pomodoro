@@ -1,4 +1,10 @@
-import { HouseIcon, SettingsIcon, SunIcon, TimerIcon } from "lucide-react";
+import {
+  HouseIcon,
+  MoonIcon,
+  SettingsIcon,
+  SunIcon,
+  TimerIcon,
+} from "lucide-react";
 import styles from "./styles.module.css";
 import { useEffect, useState } from "react";
 
@@ -9,8 +15,15 @@ import { useEffect, useState } from "react";
 type AvaliableThemes = "dark" | "light";
 
 function Menu() {
-  const [theme, setTheme] = useState<AvaliableThemes>("dark");
-
+  const [theme, setTheme] = useState<AvaliableThemes>(() => {
+    const storageTheme =
+      (localStorage.getItem("theme") as AvaliableThemes) || "dark"; //LOCALSTORAGE VAI RETORNAR OU DARK OU LIGHT
+    return storageTheme;
+  });
+  const nextThemeIcon = {
+    dark: <SunIcon />,
+    light: <MoonIcon />,
+  };
   const handleThemeChange = (
     evt: React.MouseEvent<HTMLAnchorElement, MouseEvent>,
   ) => {
@@ -21,10 +34,12 @@ function Menu() {
     });
   };
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    return () => {
-      console.log('Olha, este componente será atualizado');
-    }
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+
+    // return () => {
+    //   console.log('Olha, este componente será atualizado');
+    // }
   }, [theme]);
   return (
     <nav className={styles.menu}>
@@ -59,7 +74,7 @@ function Menu() {
         title="Mudar Tema"
         onClick={handleThemeChange}
       >
-        <SunIcon />
+       {nextThemeIcon[theme]}
       </a>
     </nav>
   );
